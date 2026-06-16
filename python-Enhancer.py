@@ -402,7 +402,8 @@ class App(tk.Tk):
         state = "normal" if self._sched_enabled.get() else "disabled"
         for child in self._sched_frame.winfo_children():
             try:
-                child.configure(state=state)
+                if isinstance(child, (ttk.Entry, ttk.Spinbox, ttk.Button, ttk.Checkbutton, ttk.Combobox)):
+                    child.configure(state=state)
             except tk.TclError:
                 pass
 
@@ -466,6 +467,8 @@ class App(tk.Tk):
 # ═══════════════════════════════════════════════
 #  ENTRY POINT
 # ═══════════════════════════════════════════════
-if __name__ == "__main__":
+def new_func(App):
     app = App()
-    app.mainloop()
+
+if __name__ == "__main__":
+    new_func(App)
