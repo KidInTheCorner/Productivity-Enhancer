@@ -24,4 +24,4 @@ Required packages:
 
 Install (from this repo):
 
-  pip install -r requirements.txt
+  ```pip install -r requirements.txt```
